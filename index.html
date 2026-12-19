@@ -13,13 +13,100 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/images/vinta-logo.png" />
+    <link rel="preload" as="image" href="/images/hero-yearbook.jpg" />
+    <style>
+      html {
+        background: #090607;
+      }
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1.75rem;
+        background: radial-gradient(circle at 50% 46%, #2a0a12 0%, #090607 58%);
+        touch-action: none;
+      }
+      #page-loader img {
+        width: 60px;
+        height: 96px;
+        animation: loader-rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+      }
+      #page-loader .track {
+        position: relative;
+        width: 8rem;
+        height: 1px;
+        overflow: hidden;
+        background: rgba(217, 172, 104, 0.2);
+      }
+      #page-loader .track::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, #d9ac68, transparent);
+        animation: loader-sweep 1.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+      }
+      #page-loader .label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      #page-loader .slow {
+        position: absolute;
+        inset: auto 1.5rem 3rem;
+        margin: 0;
+        color: #c4b4a8;
+        font: 14px/1.6 system-ui, sans-serif;
+        text-align: center;
+        animation: loader-fade 0.4s 10s both;
+      }
+      @keyframes loader-rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      @keyframes loader-sweep {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes loader-fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #page-loader img {
+          animation-name: loader-fade;
+        }
+        #page-loader .track::after {
+          animation: loader-fade 1.4s ease-in-out infinite alternate;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-[#090607] text-[#f5efe9] antialiased selection:bg-[#8c182a] selection:text-white">
+    <div id="page-loader">
+      <img src="/images/vinta-logo.png" alt="" width="60" height="96" />
+      <div class="track"></div>
+      <span class="label" role="status">Loading Vinta Yearbook</span>
+      <p class="slow">This is taking longer than usual. Check your connection, then refresh the page.</p>
+    </div>
+    <div id="root" inert></div>
+    <!-- In the head, this stylesheet would hold back the loading screen on slow connections. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-  </head>
-  <body class="bg-[#090607] text-[#f5efe9] antialiased selection:bg-[#8c182a] selection:text-white">
-    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

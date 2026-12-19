@@ -1,4 +1,5 @@
 import { useEffect, useRef, type FC } from 'react';
+import { HERO_PHOTO } from '../pageLoader';
 import { MOTION_OK } from '../usePageMotion';
 
 export const HeroBackdrop: FC = () => {
@@ -35,8 +36,7 @@ export const HeroBackdrop: FC = () => {
       <div data-hero-frame className="relative h-full w-full">
         <img
           ref={photoRef}
-          data-hero-photo
-          src="/images/hero-yearbook.jpg"
+          src={HERO_PHOTO}
           alt="Vinta Yearbook maroon leather hardcover embossed in gold illuminated by a brass desk lamp on a walnut study desk"
           className="h-full w-full object-cover object-center max-lg:portrait:object-[88%_center] lg:object-[62%_center]"
         />

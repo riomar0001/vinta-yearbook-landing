@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { heroPhotoSettled, pageReady } from './pageLoader';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -15,9 +16,6 @@ export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
 
 // clamp() keeps triggers near the page bottom reachable.
 const REVEAL_START = 'clamp(top 88%)';
-const ASSET_WAIT_MS = 1500;
-
-const after = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 // Hidden states live here, not in CSS, so the page stays readable if this never runs.
 const revealOnScroll = (selector: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
@@ -59,9 +57,8 @@ const riseWords = (heading: Element, vars: gsap.TweenVars) => {
 };
 
 const playHeroIntro = () => {
-  const photo = document.querySelector<HTMLImageElement>('[data-hero-photo]');
   const title = document.querySelector('[data-hero-title]');
-  if (!photo || !title) return undefined;
+  if (!title) return undefined;
 
   const photoIn = gsap.from('[data-hero-frame]', {
     opacity: 0,
@@ -91,16 +88,9 @@ const playHeroIntro = () => {
   const playUnlessCancelled = (animation: gsap.core.Animation) => () => {
     if (!cancelled) animation.play();
   };
-
-  // Start after fonts load so a late font swap cannot shift text mid-animation.
-  const fonts = Promise.allSettled([
-    document.fonts.load('600 1em "Playfair Display"'),
-    document.fonts.load('italic 600 1em "Playfair Display"'),
-    document.fonts.load('400 1em "Plus Jakarta Sans"'),
-  ]);
-  void Promise.race([fonts, after(ASSET_WAIT_MS)]).then(playUnlessCancelled(intro));
-  // A failed decode still has to reveal the image so its alt text is not hidden.
-  void photo.decode().then(playUnlessCancelled(photoIn), playUnlessCancelled(photoIn));
+  void pageReady.then(playUnlessCancelled(intro));
+  // The loader stops waiting after a while, so a slow photo fades in once it is complete.
+  void Promise.all([pageReady, heroPhotoSettled]).then(playUnlessCancelled(photoIn));
 
   return () => {
     cancelled = true;
