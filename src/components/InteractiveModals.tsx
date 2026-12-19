@@ -144,7 +144,7 @@ export const InteractiveModals: FC<InteractiveModalsProps> = ({
         }
       }}
     >
-      <div ref={panelRef} className="surface-card relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#d9ac68]/30 p-6 sm:p-8">
+      <div ref={panelRef} data-lenis-prevent className="surface-card relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#d9ac68]/30 p-6 sm:p-8">
         <button
           type="button"
           onClick={requestClose}

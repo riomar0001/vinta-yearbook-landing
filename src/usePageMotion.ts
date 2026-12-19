@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -24,6 +26,20 @@ const revealOnScroll = (selector: string, from: gsap.TweenVars, to: gsap.TweenVa
     once: true,
     onEnter: (batch) => gsap.to(batch, to),
   });
+};
+
+// Shares GSAP's ticker so scroll-linked motion and the page move in the same frame.
+// Lag smoothing stays on, unlike in the Lenis docs: without it a slow frame during
+// loading would make the hero intro skip ahead.
+const startSmoothScroll = () => {
+  const lenis = new Lenis({ anchors: true });
+  const tick = (time: number) => lenis.raf(time * 1000);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(tick);
+  return () => {
+    gsap.ticker.remove(tick);
+    lenis.destroy();
+  };
 };
 
 const riseWords = (heading: Element, vars: gsap.TweenVars) => {
@@ -106,6 +122,7 @@ export const usePageMotion = (scope: RefObject<HTMLElement | null>) => {
       const media = gsap.matchMedia();
 
       media.add(MOTION_OK, () => {
+        const stopSmoothScroll = startSmoothScroll();
         const cancelIntro = playHeroIntro();
 
         gsap.to('[data-hero-drift]', {
@@ -203,7 +220,10 @@ export const usePageMotion = (scope: RefObject<HTMLElement | null>) => {
           );
         });
 
-        return cancelIntro;
+        return () => {
+          stopSmoothScroll();
+          cancelIntro?.();
+        };
       });
     },
     { scope },
