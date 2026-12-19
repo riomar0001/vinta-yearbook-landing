@@ -53,7 +53,7 @@ const POLAROID_PHOTOS: readonly PolaroidPhoto[] = [
 
 export const AboutSection: FC<AboutSectionProps> = ({ onOpenAboutModal }) => {
   return (
-    <section id="about" className="relative bg-[#090607] pt-14 pb-0">
+    <section id="about" className="relative overflow-x-clip bg-[#090607] pt-14 pb-0">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
