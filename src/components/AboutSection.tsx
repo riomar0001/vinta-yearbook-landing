@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { EmberField } from './EmberField';
 
 interface AboutSectionProps {
   readonly onOpenAboutModal: () => void;
@@ -83,13 +84,7 @@ export const AboutSection: FC<AboutSectionProps> = ({ onOpenAboutModal }) => {
 
           <div className="lg:col-span-7">
             <div className="relative mx-auto aspect-[5/4] w-full max-w-[580px]">
-              <div
-                className="pointer-events-none absolute inset-8 rounded-full opacity-35 blur-3xl"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(140,24,42,0.55) 0%, rgba(217,172,104,0.18) 55%, transparent 75%)',
-                }}
-              />
+              <EmberField />
               {POLAROID_PHOTOS.map((photo) => (
                 <div
                   key={photo.src}
