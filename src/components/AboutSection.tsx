@@ -1,6 +1,5 @@
 import type { FC } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FallingBokeh } from './FallingBokeh';
 
 interface AboutSectionProps {
   readonly onOpenAboutModal: () => void;
@@ -55,8 +54,7 @@ const POLAROID_PHOTOS: readonly PolaroidPhoto[] = [
 export const AboutSection: FC<AboutSectionProps> = ({ onOpenAboutModal }) => {
   return (
     <section id="about" className="relative bg-[#090607] pt-14 pb-0">
-      <FallingBokeh />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div data-reveal className="eyebrow-line eyebrow-line-left">About Vinta Yearbook</div>

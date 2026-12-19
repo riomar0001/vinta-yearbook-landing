@@ -160,15 +160,3 @@
 .org-line {
   background-color: rgba(217, 172, 104, 0.34);
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .bokeh-fall {
-    animation: bokeh-fall linear infinite;
-  }
-}
-
-@keyframes bokeh-fall {
-  to {
-    transform: translateY(480px);
-  }
-}
