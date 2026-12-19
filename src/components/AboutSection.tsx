@@ -83,7 +83,7 @@ export const AboutSection: FC<AboutSectionProps> = ({ onOpenAboutModal }) => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative mx-auto aspect-[5/4] w-full max-w-[580px]">
+            <div className="photo-stack relative mx-auto aspect-[5/4] w-full max-w-[580px]">
               <EmberField />
               {POLAROID_PHOTOS.map((photo) => (
                 <div
