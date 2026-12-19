@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 IMAGES = Path("public/images")
+ASSETS = Path("src/assets")
 W, H = 1600, 900
 
 DESK = [(-9, 500), (160, 470), (280, 452), (301, 447), (601, 390), (805, 355), (1101, 309),
@@ -124,8 +125,8 @@ def soften(mask):
 
 # OpenCV writes BGR: red = desk mask, green = object mask, blue = object disparity.
 layers = np.dstack([disparity, soften(objects), soften(desk)])
-cv2.imwrite(str(IMAGES / "hero-layers.png"), np.round(np.clip(layers, 0, 1) * 255).astype(np.uint8))
+cv2.imwrite(str(ASSETS / "hero-layers.png"), np.round(np.clip(layers, 0, 1) * 255).astype(np.uint8))
 quality = [cv2.IMWRITE_JPEG_QUALITY, 85]
 shelves = fill_shelves_behind_lamp(fill_hidden(photo, desk | objects), photo, lamp, desk)
-cv2.imwrite(str(IMAGES / "hero-behind-desk.jpg"), shelves, quality)
-cv2.imwrite(str(IMAGES / "hero-behind-objects.jpg"), fill_hidden(photo, objects), quality)
+cv2.imwrite(str(ASSETS / "hero-behind-desk.jpg"), shelves, quality)
+cv2.imwrite(str(ASSETS / "hero-behind-objects.jpg"), fill_hidden(photo, objects), quality)

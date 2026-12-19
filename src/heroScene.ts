@@ -12,6 +12,9 @@ import {
   type Texture,
 } from 'three';
 import gsap from 'gsap';
+import behindDeskUrl from './assets/hero-behind-desk.jpg';
+import behindObjectsUrl from './assets/hero-behind-objects.jpg';
+import layersUrl from './assets/hero-layers.png';
 
 const PHOTO_ASPECT = 2720 / 1530;
 const FIELD_OF_VIEW = 40;
@@ -95,9 +98,9 @@ export const startHeroScene = async (
   const loader = new TextureLoader();
   const loaded = await Promise.allSettled([
     loadTexture(loader, photo.src, true),
-    loadTexture(loader, '/images/hero-layers.png', false),
-    loadTexture(loader, '/images/hero-behind-desk.jpg', false),
-    loadTexture(loader, '/images/hero-behind-objects.jpg', false),
+    loadTexture(loader, layersUrl, false),
+    loadTexture(loader, behindDeskUrl, false),
+    loadTexture(loader, behindObjectsUrl, false),
   ]);
   const textures = loaded.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
   const disposeTextures = () => textures.forEach((texture) => texture.dispose());
