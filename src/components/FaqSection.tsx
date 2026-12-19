@@ -43,11 +43,11 @@ export const FaqSection: FC = () => {
         <div className="lg:col-span-5">
           <div data-reveal className="eyebrow-line eyebrow-line-left">FAQ</div>
 
-          <h2 data-words id="faq-heading" className="mt-5 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
+          <h2 data-words id="faq-heading" className="mt-5 font-serif text-[1.6rem] font-semibold leading-tight text-white sm:text-3xl xl:text-4xl">
             Frequently Asked Questions
           </h2>
 
-          <p data-reveal className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#d6cac1]">
+          <p data-reveal className="mt-4 max-w-sm text-sm leading-relaxed sm:text-[15px] text-[#d6cac1]">
             Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.
           </p>
 

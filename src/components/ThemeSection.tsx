@@ -58,19 +58,19 @@ export const ThemeSection: FC<ThemeSectionProps> = ({ onOpenThemeModal }) => {
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <div data-reveal className="eyebrow-line">Current Yearbook Theme</div>
 
-        <h2 data-words className="mt-5 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+        <h2 data-words className="mt-5 font-serif text-[1.9rem] font-semibold tracking-tight text-white sm:text-[2.5rem] xl:text-5xl">
           Lorem Ipsum Dolor
         </h2>
 
-        <p data-reveal className="mt-3 text-sm font-semibold tracking-[0.12em] uppercase text-[#d9ac68] sm:text-lg sm:tracking-[0.22em]">
+        <p data-reveal className="mt-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#d9ac68] sm:text-base sm:tracking-[0.22em]">
           Consectetur: Adipiscing Elit
         </p>
 
-        <p data-reveal className="mt-6 font-serif text-base font-medium text-[#f5ede5] sm:text-lg">
+        <p data-reveal className="mt-6 font-serif text-[15px] font-medium text-balance text-[#f5ede5] sm:text-lg">
           Sed do eiusmod tempor incididunt ut labore et dolore.
         </p>
 
-        <p data-reveal className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#dfcfc6]">
+        <p data-reveal className="mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-[15px] text-[#dfcfc6]">
           Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
           ea commodo consequat duis aute irure dolor in reprehenderit.
         </p>

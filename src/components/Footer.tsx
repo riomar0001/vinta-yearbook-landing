@@ -59,7 +59,7 @@ export const Footer: FC = () => {
   return (
     <footer id="footer">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pt-24 pb-16 text-center sm:px-8 sm:pt-32 sm:pb-20">
-        <p className="font-script text-5xl leading-[1.15] [word-spacing:0.15em] text-[#f8f3ed] drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)] sm:text-6xl lg:text-7xl">
+        <p className="font-script text-4xl leading-[1.15] [word-spacing:0.15em] text-[#f8f3ed] drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
           <span data-write className="inline-block">Transcend</span>{' '}
           <span data-write className="inline-block">Behind Pages</span>
         </p>

@@ -76,11 +76,11 @@ export const StaffSection: FC = () => {
         <div className="mx-auto max-w-2xl text-center">
           <div data-reveal className="eyebrow-line">The Staff</div>
 
-          <h2 data-words className="mt-5 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+          <h2 data-words className="mt-5 font-serif text-[1.6rem] font-semibold tracking-tight text-white sm:text-3xl xl:text-4xl">
             Editorial Board &amp; Staff Organizational Tree
           </h2>
 
-          <p data-reveal className="mt-3 text-[15px] leading-relaxed text-[#bfb4ab]">
+          <p data-reveal className="mt-3 text-sm leading-relaxed sm:text-[15px] text-[#bfb4ab]">
             Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.
           </p>
         </div>

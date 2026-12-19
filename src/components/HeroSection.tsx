@@ -50,7 +50,7 @@ export const HeroSection: FC<HeroSectionProps> = ({
             </span>
           </div>
 
-          <h1 data-hero-title className="mt-6 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] sm:text-5xl xl:text-[3.5rem]">
+          <h1 data-hero-title className="mt-6 font-serif text-[1.9rem] font-semibold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] sm:text-[2.5rem] xl:text-5xl">
             Lorem Ipsum. Dolor
             <span className="block">Amet.</span>
             <span className="mt-1 block font-serif italic text-[#c42840] drop-shadow-[0_2px_18px_rgba(166,30,52,0.5)]">
@@ -58,7 +58,7 @@ export const HeroSection: FC<HeroSectionProps> = ({
             </span>
           </h1>
 
-          <p data-hero-item className="mt-6 max-w-md text-[15px] leading-relaxed text-[#dfd5cd] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+          <p data-hero-item className="mt-6 max-w-md text-sm leading-relaxed sm:text-[15px] text-[#dfd5cd] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
             incididunt ut labore et dolore magna aliqua enim ad minim.
           </p>

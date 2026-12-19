@@ -59,12 +59,12 @@ export const AboutSection: FC<AboutSectionProps> = ({ onOpenAboutModal }) => {
           <div className="lg:col-span-5">
             <div data-reveal className="eyebrow-line eyebrow-line-left">About Vinta Yearbook</div>
 
-            <h2 data-words className="mt-5 font-serif text-3xl font-semibold leading-[1.16] text-white sm:text-4xl xl:text-[2.6rem]">
+            <h2 data-words className="mt-5 font-serif text-[1.6rem] font-semibold leading-[1.16] text-white sm:text-3xl xl:text-4xl">
               Lorem Ipsum Dolor.
               <span className="mt-1 block">Consectetur Adipiscing Elit.</span>
             </h2>
 
-            <p data-reveal className="mt-5 text-[15px] leading-relaxed text-[#bfb4ab]">
+            <p data-reveal className="mt-5 text-sm leading-relaxed sm:text-[15px] text-[#bfb4ab]">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
               incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis.
             </p>

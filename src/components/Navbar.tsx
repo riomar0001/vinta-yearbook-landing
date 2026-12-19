@@ -106,13 +106,13 @@ export const Navbar: FC<NavbarProps> = ({ onOpenScheduleModal }) => {
         }`}
       >
         <div className="overflow-hidden bg-[#0d080a]/98">
-          <nav className="flex flex-col gap-3 border-t border-white/10 px-6 py-5" aria-label="Mobile Navigation">
+          <nav className="flex flex-col gap-1 border-t border-white/10 px-6 py-5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => handleLinkClick(link.href)}
-                className={`rounded-md px-3 py-2 text-sm font-medium ${
+                className={`rounded-md px-3 py-3 text-sm font-medium ${
                   activeHash === link.href
                     ? 'bg-[#7f1426]/30 text-white'
                     : 'text-[#cfc5bc] hover:bg-white/5 hover:text-white'

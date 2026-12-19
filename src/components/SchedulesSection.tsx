@@ -59,11 +59,11 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
         <div className="lg:col-span-5">
           <div data-reveal className="eyebrow-line eyebrow-line-left">Available Pictorial Schedules</div>
 
-          <h2 data-words className="mt-5 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
+          <h2 data-words className="mt-5 font-serif text-[1.6rem] font-semibold leading-tight text-white sm:text-3xl xl:text-4xl">
             Consectetur Adipiscing
           </h2>
 
-          <p data-reveal className="mt-4 max-w-md text-[15px] leading-relaxed text-[#cfc4bb]">
+          <p data-reveal className="mt-4 max-w-md text-sm leading-relaxed sm:text-[15px] text-[#cfc4bb]">
             Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim.
           </p>
 
@@ -90,7 +90,7 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
                 {renderScheduleIcon(item.id)}
               </div>
 
-              <h3 className="mt-5 font-serif text-lg font-semibold leading-snug text-white">
+              <h3 className="mt-5 font-serif text-base font-semibold sm:text-lg leading-snug text-white">
                 {item.title}
               </h3>
 
