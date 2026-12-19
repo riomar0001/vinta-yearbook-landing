@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="image" href="/images/vinta-logo.png" />
-    <link rel="preload" as="image" href="/images/hero-yearbook.jpg" />
+    <link rel="preload" as="image" href="/images/hero-yearbook.jpg" fetchpriority="high" />
     <style>
       html {
         background: #090607;
@@ -33,7 +33,202 @@
       #page-loader img {
         width: 60px;
         height: 96px;
+        position: relative;
         animation: loader-rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+      }
+      #page-loader .bokeh {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        animation: loader-fade 1.6s ease-out both;
+      }
+      #page-loader .bokeh i {
+        position: absolute;
+        inset: -4%;
+        mix-blend-mode: screen;
+        animation: loader-drift 7s ease-in-out infinite alternate;
+      }
+      #page-loader .soft {
+        --light: radial-gradient(closest-side, rgba(242, 178, 88, 0.3) 30%, rgba(242, 178, 88, 0.2) 60%, transparent);
+      }
+      #page-loader .dust {
+        --light: radial-gradient(closest-side, #ffedc4 20%, rgba(240, 180, 92, 0.6) 45%, transparent);
+      }
+      #page-loader .bokeh .late {
+        animation-duration: 5s;
+        animation-delay: -3.4s;
+      }
+      #page-loader .bokeh .last {
+        animation-duration: 3.8s;
+        animation-delay: -1.6s;
+      }
+      #page-loader .bokeh i:nth-child(1) {
+        background: radial-gradient(ellipse 85% 52% at 50% 106%, rgba(204, 124, 40, 0.42), rgba(204, 124, 40, 0.15) 50%, transparent);
+        background-repeat: no-repeat;
+      }
+      #page-loader .bokeh i:nth-child(2) {
+        background: var(--light) 4.1% 74.8% / 4.4vmax 4.4vmax,
+          var(--light) 13.7% 78.6% / 5.1vmax 5.1vmax,
+          var(--light) 19.9% 71.6% / 6.3vmax 6.3vmax,
+          var(--light) 28.1% 77.9% / 3.6vmax 3.6vmax,
+          var(--light) 37.2% 81.4% / 2.5vmax 2.5vmax,
+          var(--light) 54.4% 70.7% / 7.3vmax 7.3vmax,
+          var(--light) 60.5% 79.7% / 2.4vmax 2.4vmax,
+          var(--light) 68.4% 82.5% / 2.6vmax 2.6vmax,
+          var(--light) 74.5% 86.5% / 4.4vmax 4.4vmax,
+          var(--light) 85.8% 88.1% / 6.6vmax 6.6vmax,
+          var(--light) 95.6% 78.3% / 5.5vmax 5.5vmax;
+        background-repeat: no-repeat;
+      }
+      #page-loader .bokeh i:nth-child(3) {
+        background: var(--light) 3.8% 82.4% / 1.8vmax 1.8vmax,
+          var(--light) 16.6% 98.3% / 3.2vmax 3.2vmax,
+          var(--light) 19.3% 81.3% / 1.7vmax 1.7vmax,
+          var(--light) 27.4% 91.1% / 2.2vmax 2.2vmax,
+          var(--light) 40.4% 83.4% / 2.2vmax 2.2vmax,
+          var(--light) 49.7% 79.4% / 1.7vmax 1.7vmax,
+          var(--light) 57.6% 81.6% / 2.4vmax 2.4vmax,
+          var(--light) 66.5% 82.2% / 2.9vmax 2.9vmax,
+          var(--light) 73.2% 88.1% / 1.8vmax 1.8vmax,
+          var(--light) 75.7% 76.4% / 3.4vmax 3.4vmax,
+          var(--light) 84.3% 99.0% / 1.8vmax 1.8vmax,
+          var(--light) 92.5% 98.0% / 1.6vmax 1.6vmax;
+        background-repeat: no-repeat;
+      }
+      #page-loader .bokeh i:nth-child(4) {
+        background: var(--light) 1.2% 94.3% / 3.6px 3.6px,
+          var(--light) 2.6% 90.0% / 5.0px 5.0px,
+          var(--light) 4.6% 86.7% / 3.5px 3.5px,
+          var(--light) 7.0% 86.4% / 6.5px 6.5px,
+          var(--light) 9.4% 99.0% / 7.5px 7.5px,
+          var(--light) 11.3% 78.0% / 5.0px 5.0px,
+          var(--light) 13.3% 90.7% / 8.8px 8.8px,
+          var(--light) 15.7% 83.0% / 3.1px 3.1px,
+          var(--light) 18.0% 90.9% / 2.5px 2.5px,
+          var(--light) 19.8% 78.3% / 4.6px 4.6px,
+          var(--light) 22.5% 78.5% / 3.6px 3.6px,
+          var(--light) 26.0% 72.7% / 7.2px 7.2px,
+          var(--light) 26.5% 79.7% / 2.6px 2.6px,
+          var(--light) 30.2% 79.7% / 2.7px 2.7px,
+          var(--light) 32.0% 74.4% / 8.2px 8.2px,
+          var(--light) 33.0% 87.5% / 4.6px 4.6px,
+          var(--light) 35.7% 74.3% / 2.5px 2.5px,
+          var(--light) 37.0% 81.0% / 5.5px 5.5px,
+          var(--light) 39.7% 76.7% / 6.7px 6.7px,
+          var(--light) 42.6% 77.0% / 5.7px 5.7px,
+          var(--light) 43.6% 81.0% / 2.8px 2.8px,
+          var(--light) 46.9% 82.7% / 2.9px 2.9px,
+          var(--light) 49.8% 73.8% / 2.7px 2.7px,
+          var(--light) 50.0% 78.7% / 2.5px 2.5px,
+          var(--light) 52.6% 85.5% / 3.2px 3.2px,
+          var(--light) 55.6% 84.3% / 7.5px 7.5px,
+          var(--light) 58.7% 85.6% / 5.1px 5.1px,
+          var(--light) 60.2% 80.3% / 2.5px 2.5px,
+          var(--light) 60.9% 81.5% / 7.8px 7.8px,
+          var(--light) 64.6% 85.1% / 4.9px 4.9px,
+          var(--light) 66.3% 84.4% / 5.8px 5.8px,
+          var(--light) 68.1% 87.1% / 4.2px 4.2px,
+          var(--light) 71.2% 85.8% / 7.7px 7.7px,
+          var(--light) 73.3% 83.7% / 7.8px 7.8px,
+          var(--light) 74.7% 78.0% / 5.3px 5.3px,
+          var(--light) 78.0% 90.4% / 6.4px 6.4px,
+          var(--light) 80.1% 83.1% / 4.4px 4.4px,
+          var(--light) 81.8% 81.9% / 4.7px 4.7px,
+          var(--light) 82.8% 91.2% / 4.9px 4.9px,
+          var(--light) 86.9% 92.0% / 3.3px 3.3px,
+          var(--light) 88.6% 80.3% / 4.5px 4.5px,
+          var(--light) 90.1% 86.5% / 6.0px 6.0px,
+          var(--light) 91.4% 83.3% / 4.6px 4.6px,
+          var(--light) 94.5% 84.9% / 3.9px 3.9px,
+          var(--light) 97.0% 90.7% / 7.9px 7.9px,
+          var(--light) 98.4% 86.6% / 5.3px 5.3px;
+        background-repeat: no-repeat;
+      }
+      #page-loader .bokeh i:nth-child(5) {
+        background: var(--light) 0.4% 91.8% / 2.6px 2.6px,
+          var(--light) 4.1% 85.5% / 6.8px 6.8px,
+          var(--light) 5.1% 82.7% / 4.7px 4.7px,
+          var(--light) 7.0% 76.5% / 7.0px 7.0px,
+          var(--light) 10.6% 91.4% / 3.2px 3.2px,
+          var(--light) 12.1% 83.7% / 3.7px 3.7px,
+          var(--light) 14.9% 87.3% / 6.3px 6.3px,
+          var(--light) 16.8% 88.3% / 2.6px 2.6px,
+          var(--light) 18.4% 80.4% / 2.8px 2.8px,
+          var(--light) 20.0% 73.0% / 3.7px 3.7px,
+          var(--light) 22.4% 85.5% / 6.2px 6.2px,
+          var(--light) 26.0% 76.5% / 2.5px 2.5px,
+          var(--light) 28.0% 79.4% / 2.5px 2.5px,
+          var(--light) 29.8% 72.8% / 5.8px 5.8px,
+          var(--light) 30.5% 75.5% / 2.6px 2.6px,
+          var(--light) 33.6% 90.7% / 2.7px 2.7px,
+          var(--light) 35.1% 79.6% / 2.5px 2.5px,
+          var(--light) 38.3% 68.2% / 4.7px 4.7px,
+          var(--light) 40.9% 80.9% / 7.5px 7.5px,
+          var(--light) 42.8% 80.3% / 2.6px 2.6px,
+          var(--light) 43.5% 85.5% / 3.6px 3.6px,
+          var(--light) 47.2% 81.1% / 3.0px 3.0px,
+          var(--light) 49.3% 84.2% / 3.8px 3.8px,
+          var(--light) 51.3% 80.0% / 5.8px 5.8px,
+          var(--light) 54.1% 73.6% / 2.5px 2.5px,
+          var(--light) 56.4% 80.7% / 3.5px 3.5px,
+          var(--light) 57.9% 78.2% / 7.0px 7.0px,
+          var(--light) 59.5% 69.4% / 5.8px 5.8px,
+          var(--light) 62.9% 77.5% / 3.5px 3.5px,
+          var(--light) 64.5% 87.2% / 6.0px 6.0px,
+          var(--light) 66.6% 95.5% / 5.2px 5.2px,
+          var(--light) 67.9% 99.0% / 7.7px 7.7px,
+          var(--light) 70.7% 74.2% / 5.8px 5.8px,
+          var(--light) 72.4% 97.7% / 3.0px 3.0px,
+          var(--light) 74.1% 79.0% / 3.4px 3.4px,
+          var(--light) 77.3% 87.6% / 2.5px 2.5px,
+          var(--light) 80.0% 78.8% / 2.5px 2.5px,
+          var(--light) 82.2% 89.7% / 5.8px 5.8px,
+          var(--light) 82.9% 92.3% / 2.6px 2.6px,
+          var(--light) 85.9% 84.1% / 4.9px 4.9px,
+          var(--light) 89.0% 72.5% / 3.7px 3.7px,
+          var(--light) 91.2% 89.3% / 3.8px 3.8px,
+          var(--light) 91.9% 87.4% / 5.2px 5.2px,
+          var(--light) 94.9% 70.5% / 4.0px 4.0px,
+          var(--light) 96.3% 81.3% / 3.2px 3.2px,
+          var(--light) 99.7% 85.6% / 6.4px 6.4px;
+        background-repeat: no-repeat;
+      }
+      #page-loader .bokeh i:nth-child(6) {
+        background: var(--light) 2.8% 86.2% / 3.0px 3.0px,
+          var(--light) 4.6% 93.0% / 2.9px 2.9px,
+          var(--light) 7.7% 99.0% / 2.0px 2.0px,
+          var(--light) 11.7% 75.4% / 4.5px 4.5px,
+          var(--light) 13.4% 83.6% / 2.8px 2.8px,
+          var(--light) 16.7% 94.3% / 2.6px 2.6px,
+          var(--light) 20.5% 86.2% / 5.4px 5.4px,
+          var(--light) 21.4% 75.7% / 2.6px 2.6px,
+          var(--light) 25.9% 80.1% / 5.2px 5.2px,
+          var(--light) 27.9% 76.0% / 3.4px 3.4px,
+          var(--light) 32.1% 83.8% / 2.0px 2.0px,
+          var(--light) 34.6% 84.1% / 2.2px 2.2px,
+          var(--light) 37.3% 78.4% / 2.3px 2.3px,
+          var(--light) 39.3% 74.1% / 4.0px 4.0px,
+          var(--light) 41.5% 74.5% / 2.9px 2.9px,
+          var(--light) 44.9% 82.2% / 2.6px 2.6px,
+          var(--light) 48.2% 90.5% / 2.6px 2.6px,
+          var(--light) 51.6% 83.5% / 3.5px 3.5px,
+          var(--light) 54.8% 86.6% / 3.0px 3.0px,
+          var(--light) 58.4% 67.0% / 2.2px 2.2px,
+          var(--light) 61.0% 70.2% / 4.5px 4.5px,
+          var(--light) 64.4% 80.6% / 5.4px 5.4px,
+          var(--light) 65.3% 92.3% / 6.0px 6.0px,
+          var(--light) 70.3% 90.6% / 4.0px 4.0px,
+          var(--light) 71.4% 91.4% / 2.0px 2.0px,
+          var(--light) 76.0% 71.0% / 2.0px 2.0px,
+          var(--light) 77.7% 95.1% / 3.7px 3.7px,
+          var(--light) 79.5% 91.4% / 5.3px 5.3px,
+          var(--light) 85.2% 99.0% / 2.0px 2.0px,
+          var(--light) 86.8% 86.8% / 3.7px 3.7px,
+          var(--light) 88.8% 73.9% / 2.0px 2.0px,
+          var(--light) 91.5% 97.3% / 2.9px 2.9px,
+          var(--light) 95.8% 86.4% / 2.1px 2.1px,
+          var(--light) 97.6% 88.2% / 5.9px 5.9px;
+        background-repeat: no-repeat;
       }
       #page-loader .track {
         position: relative;
@@ -79,6 +274,16 @@
           transform: translateX(100%);
         }
       }
+      @keyframes loader-drift {
+        from {
+          opacity: 0.45;
+          transform: translate(-1%, 1.4%);
+        }
+        to {
+          opacity: 1;
+          transform: translate(1%, -1.4%);
+        }
+      }
       @keyframes loader-fade {
         from {
           opacity: 0;
@@ -88,6 +293,9 @@
         #page-loader img {
           animation-name: loader-fade;
         }
+        #page-loader .bokeh i {
+          animation: none;
+        }
         #page-loader .track::after {
           animation: loader-fade 1.4s ease-in-out infinite alternate;
         }
@@ -96,6 +304,14 @@
   </head>
   <body class="bg-[#090607] text-[#f5efe9] antialiased selection:bg-[#8c182a] selection:text-white">
     <div id="page-loader">
+      <div class="bokeh" aria-hidden="true">
+        <i></i>
+        <i class="soft"></i>
+        <i class="soft late"></i>
+        <i class="dust"></i>
+        <i class="dust late"></i>
+        <i class="dust last"></i>
+      </div>
       <img src="/images/vinta-logo.png" alt="" width="60" height="96" />
       <div class="track"></div>
       <span class="label" role="status">Loading Vinta Yearbook</span>
