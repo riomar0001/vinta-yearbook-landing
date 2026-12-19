@@ -8,6 +8,9 @@ import 'lenis/dist/lenis.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
+// A refresh starts at the top, so the hero intro is always seen from its beginning.
+ScrollTrigger.clearScrollMemory('manual');
+
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
 
 // clamp() keeps triggers near the page bottom reachable.
