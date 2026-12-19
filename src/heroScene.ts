@@ -18,15 +18,17 @@ import layersUrl from './assets/hero-layers.png';
 
 const PHOTO_ASPECT = 2720 / 1530;
 const FIELD_OF_VIEW = 40;
-// The camera turns around the yearbook, so the book holds still while the room moves.
-const FOCUS_DISTANCE = 1 / 0.71;
-const SWAY = { x: 0.008, y: 0.004 };
-const POINTER_REACH = { x: 0.05, y: 0.028 };
+// The camera turns around a point between the book and the shelves, so both move a little
+// in opposite directions instead of the shelves sliding behind a frozen desk.
+const FOCUS_DISTANCE = 1 / 0.6;
+// Only touch screens drift by themselves: they have no pointer to follow.
+const TOUCH_SWAY = { x: 0.022, y: 0.01 };
+const POINTER_REACH = { x: 0.03, y: 0.015 };
 // Moving in as the camera moves sideways keeps the photo's borders out of view.
-const PUSH_PER_OFFSET = 1.6;
+const PUSH_PER_OFFSET = 0.5;
 const PUSH_SOFTNESS = 0.01;
 const SCROLL_PUSH = 0.1;
-const FOLLOW_SPEED = 4.5;
+const FOLLOW_SPEED = 5;
 const MAX_PIXEL_RATIO = 2;
 // Mirrored photo past each edge, fading to black, so a camera move never shows a border.
 const BLEED = 0.06;
@@ -182,7 +184,10 @@ export const startHeroScene = async (
     );
   };
 
+  const sway = window.matchMedia('(hover: hover)').matches ? { x: 0, y: 0 } : TOUCH_SWAY;
   const pointer = { x: 0, y: 0 };
+  // Easing twice makes the camera start as gently as it stops.
+  const target = { x: 0, y: 0 };
   const eased = { x: 0, y: 0, push: 0 };
   let elapsed = 0;
   let onScreen = true;
@@ -193,12 +198,14 @@ export const startHeroScene = async (
     elapsed += delta;
     const follow = 1 - Math.exp(-FOLLOW_SPEED * delta);
     const scrolled = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
-    eased.x += (pointer.x - eased.x) * follow;
-    eased.y += (pointer.y - eased.y) * follow;
+    target.x += (pointer.x - target.x) * follow;
+    target.y += (pointer.y - target.y) * follow;
+    eased.x += (target.x - eased.x) * follow;
+    eased.y += (target.y - eased.y) * follow;
     eased.push += (scrolled - eased.push) * follow;
 
-    const x = eased.x * POINTER_REACH.x + Math.sin(elapsed * 0.45) * SWAY.x;
-    const y = -eased.y * POINTER_REACH.y + Math.sin(elapsed * 0.3) * SWAY.y;
+    const x = eased.x * POINTER_REACH.x + Math.sin(elapsed * 0.45) * sway.x;
+    const y = -eased.y * POINTER_REACH.y + Math.sin(elapsed * 0.3) * sway.y;
     const offset = Math.hypot(x, y, PUSH_SOFTNESS) - PUSH_SOFTNESS;
     camera.position.set(x, y, -eased.push * SCROLL_PUSH - offset * PUSH_PER_OFFSET);
     camera.lookAt(0, 0, -FOCUS_DISTANCE);
