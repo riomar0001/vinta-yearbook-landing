@@ -188,11 +188,11 @@ export const usePageMotion = (scope: RefObject<HTMLElement | null>) => {
           .forEach((reveal) => {
             gsap.from(reveal, {
               attr: { x: -1800 },
-              duration: 2,
-              ease: 'power2.inOut',
+              duration: 1.4,
+              ease: 'power3.out',
               scrollTrigger: {
                 trigger: reveal.ownerSVGElement,
-                start: 'clamp(top 92%)',
+                start: 'clamp(top 97%)',
                 once: true,
               },
             });
