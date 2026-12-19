@@ -60,7 +60,7 @@ const playHeroIntro = () => {
   const title = document.querySelector('[data-hero-title]');
   if (!photo || !title) return undefined;
 
-  const photoIn = gsap.from(photo, {
+  const photoIn = gsap.from('[data-hero-frame]', {
     opacity: 0,
     scale: 1.08,
     duration: 2,

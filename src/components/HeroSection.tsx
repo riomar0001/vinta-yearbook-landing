@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { HeroBackdrop } from './HeroBackdrop';
 import { WaveDivider } from './WaveDivider';
 
 interface HeroSectionProps {
@@ -16,14 +17,7 @@ export const HeroSection: FC<HeroSectionProps> = ({
       id="home"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#090607] pt-24 pb-28 lg:pb-32"
     >
-      <div data-hero-drift className="absolute inset-0 -z-20">
-        <img
-          data-hero-photo
-          src="/images/hero-yearbook.jpg"
-          alt="Vinta Yearbook maroon leather hardcover embossed in gold illuminated by a brass desk lamp on a walnut study desk"
-          className="h-full w-full object-cover object-center lg:object-[62%_center]"
-        />
-      </div>
+      <HeroBackdrop />
 
       <div
         className="pointer-events-none absolute inset-0 -z-10"
