@@ -47,7 +47,7 @@ export const FaqSection: FC = () => {
             Frequently Asked Questions
           </h2>
 
-          <p data-reveal className="mt-4 max-w-sm text-sm leading-relaxed text-[#d6cac1] sm:text-[15px]">
+          <p data-reveal className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#d6cac1]">
             Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.
           </p>
 

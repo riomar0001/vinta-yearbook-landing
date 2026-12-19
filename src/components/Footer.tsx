@@ -73,7 +73,7 @@ export const Footer: FC = () => {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`inline-block py-2.5 text-sm font-medium text-[#f5ede6] decoration-[#d9ac68] underline-offset-[6px] hover:underline ${FOCUS_RING}`}
+                  className={`inline-block py-3 text-sm font-medium text-[#f5ede6] decoration-[#d9ac68] underline-offset-[6px] hover:underline ${FOCUS_RING}`}
                 >
                   {link.label}
                 </a>
@@ -101,10 +101,10 @@ export const Footer: FC = () => {
           <BrandLogo compact showEstablished />
           <p>Copyright © 2026 Vinta Yearbook, University of Mindanao</p>
           <div className="flex items-center gap-6 lg:justify-self-end">
-            <a href="#footer" className={`py-2 transition-colors hover:text-[#f0cfa0] ${FOCUS_RING}`}>
+            <a href="#footer" className={`py-3.5 transition-colors hover:text-[#f0cfa0] ${FOCUS_RING}`}>
               Privacy Policy
             </a>
-            <a href="#footer" className={`py-2 transition-colors hover:text-[#f0cfa0] ${FOCUS_RING}`}>
+            <a href="#footer" className={`py-3.5 transition-colors hover:text-[#f0cfa0] ${FOCUS_RING}`}>
               Terms of Service
             </a>
           </div>

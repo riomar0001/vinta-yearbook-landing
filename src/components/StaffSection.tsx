@@ -39,14 +39,14 @@ const StaffCard: FC<StaffCardProps> = ({ member, highlight = false }) => {
       </div>
 
       <div
-        className={`w-full rounded-lg px-3.5 pt-11 pb-4 text-center transition-colors duration-200 hover:border-[#d9ac68]/50 ${
+        className={`w-full grow rounded-lg px-3 sm:px-3.5 pt-11 pb-4 text-center transition-colors duration-200 hover:border-[#d9ac68]/50 ${
           highlight ? 'surface-card-crimson' : 'surface-card'
         }`}
       >
         <h3 className="font-serif text-[13px] font-semibold leading-snug text-white">
           {member.name}
         </h3>
-        <p className="mt-1 text-[11px] font-medium tracking-wide text-[#cbbcb1]">
+        <p className="mt-1 text-xs font-medium tracking-wide text-[#cbbcb1]">
           {member.role}
         </p>
       </div>
@@ -80,7 +80,7 @@ export const StaffSection: FC = () => {
             Editorial Board &amp; Staff Organizational Tree
           </h2>
 
-          <p data-reveal className="mt-3 text-sm leading-relaxed text-[#bfb4ab] sm:text-[15px]">
+          <p data-reveal className="mt-3 text-[15px] leading-relaxed text-[#bfb4ab]">
             Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.
           </p>
         </div>
@@ -97,7 +97,7 @@ export const StaffSection: FC = () => {
           </div>
 
           <div className="relative mt-6 flex w-full max-w-[720px] flex-col items-center">
-            <div className="relative z-10 w-[212px]">
+            <div className="relative z-10 w-[205px]">
               <StaffCard member={EDITOR_IN_CHIEF} highlight />
             </div>
 
@@ -116,7 +116,7 @@ export const StaffSection: FC = () => {
           </div>
 
           <div className="relative mt-10 w-full max-w-[1120px]">
-            <div data-line="x" className="org-line pointer-events-none absolute top-0 left-[10%] right-[10%] z-0 h-px" />
+            <div data-line="x" className="org-line pointer-events-none absolute top-0 left-[calc(10%-8px)] right-[calc(10%-8px)] z-0 h-px" />
 
             <div className="grid grid-cols-5 gap-5 pt-7">
               {DEPARTMENT_HEADS.map((member) => (
@@ -143,13 +143,12 @@ export const StaffSection: FC = () => {
           </div>
         </div>
 
-        {/* Responsive Mobile / Tablet View */}
         <div className="mt-12 space-y-10 lg:hidden">
           <div>
-            <p data-reveal className="mb-4 text-center text-[11px] font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
+            <p data-reveal className="mb-4 text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
               Publication Advisers
             </p>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="staff-grid [&>:last-child:nth-child(odd)]:col-span-2">
               {ADVISERS.map((member) => (
                 <StaffCard key={member.id} member={member} />
               ))}
@@ -157,10 +156,10 @@ export const StaffSection: FC = () => {
           </div>
 
           <div>
-            <p data-reveal className="mb-4 text-center text-[11px] font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
+            <p data-reveal className="mb-4 text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
               Executive Board
             </p>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="staff-grid [&>:first-child]:col-span-2">
               <StaffCard member={EDITOR_IN_CHIEF} highlight />
               {EXECUTIVE_EDITORS.map((member) => (
                 <StaffCard key={member.id} member={member} />
@@ -169,10 +168,10 @@ export const StaffSection: FC = () => {
           </div>
 
           <div>
-            <p data-reveal className="mb-4 text-center text-[11px] font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
+            <p data-reveal className="mb-4 text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#d9ac68]">
               Editorial &amp; Creative Division
             </p>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="staff-grid [&>:last-child:nth-child(odd)]:col-span-2">
               {[
                 artDirector,
                 creativePhoto,

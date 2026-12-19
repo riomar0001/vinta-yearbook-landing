@@ -31,14 +31,14 @@ export const HeroBackdrop: FC = () => {
   }, []);
 
   return (
-    <div data-hero-drift className="absolute inset-0 -z-20">
+    <div data-hero-drift className="absolute inset-x-0 top-0 -z-20 h-full max-lg:portrait:h-[46svh]">
       <div data-hero-frame className="relative h-full w-full">
         <img
           ref={photoRef}
           data-hero-photo
           src="/images/hero-yearbook.jpg"
           alt="Vinta Yearbook maroon leather hardcover embossed in gold illuminated by a brass desk lamp on a walnut study desk"
-          className="h-full w-full object-cover object-center lg:object-[62%_center]"
+          className="h-full w-full object-cover object-center max-lg:portrait:object-[88%_center] lg:object-[62%_center]"
         />
         <canvas
           ref={canvasRef}
@@ -46,6 +46,13 @@ export const HeroBackdrop: FC = () => {
           className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700"
         />
       </div>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-px hidden max-lg:portrait:block"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(9,6,7,0.7) 0%, rgba(9,6,7,0.1) 26%, rgba(9,6,7,0) 55%, rgba(9,6,7,0.7) 84%, #090607 100%)',
+        }}
+      />
     </div>
   );
 };

@@ -21,7 +21,7 @@ export const ThemeSection: FC<ThemeSectionProps> = ({ onOpenThemeModal }) => {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none absolute -left-16 top-1/2 -z-10 h-[340px] w-[340px] -translate-y-1/2 object-contain opacity-65 mix-blend-screen sm:-left-10 sm:h-[430px] sm:w-[430px] lg:left-0 lg:h-[490px] lg:w-[490px]"
+        className="pointer-events-none absolute -left-16 top-1/2 -z-10 h-[340px] w-[340px] -translate-y-1/2 object-contain opacity-25 mix-blend-screen sm:-left-28 sm:h-[430px] sm:w-[430px] sm:opacity-40 lg:h-[490px] lg:w-[490px] xl:-left-24 xl:opacity-65 2xl:left-0"
       />
 
       <img
@@ -30,7 +30,7 @@ export const ThemeSection: FC<ThemeSectionProps> = ({ onOpenThemeModal }) => {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none absolute -right-20 top-1/2 -z-10 h-[360px] w-[360px] -translate-y-1/2 object-contain opacity-55 mix-blend-screen sm:-right-10 sm:h-[450px] sm:w-[450px] lg:right-0 lg:h-[520px] lg:w-[520px]"
+        className="pointer-events-none absolute -right-20 top-1/2 -z-10 h-[360px] w-[360px] -translate-y-1/2 object-contain opacity-20 mix-blend-screen sm:-right-32 sm:h-[450px] sm:w-[450px] sm:opacity-35 lg:h-[520px] lg:w-[520px] xl:-right-24 xl:opacity-55 2xl:right-0"
       />
 
       <div
@@ -62,7 +62,7 @@ export const ThemeSection: FC<ThemeSectionProps> = ({ onOpenThemeModal }) => {
           Lorem Ipsum Dolor
         </h2>
 
-        <p data-reveal className="mt-3 text-sm font-semibold tracking-[0.22em] uppercase text-[#d9ac68] sm:text-lg">
+        <p data-reveal className="mt-3 text-sm font-semibold tracking-[0.12em] uppercase text-[#d9ac68] sm:text-lg sm:tracking-[0.22em]">
           Consectetur: Adipiscing Elit
         </p>
 
@@ -70,7 +70,7 @@ export const ThemeSection: FC<ThemeSectionProps> = ({ onOpenThemeModal }) => {
           Sed do eiusmod tempor incididunt ut labore et dolore.
         </p>
 
-        <p data-reveal className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#dfcfc6] sm:text-[15px]">
+        <p data-reveal className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#dfcfc6]">
           Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
           ea commodo consequat duis aute irure dolor in reprehenderit.
         </p>

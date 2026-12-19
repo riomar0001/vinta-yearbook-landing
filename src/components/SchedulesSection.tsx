@@ -26,7 +26,7 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
   return (
     <section
       id="schedules"
-      className="relative isolate flex min-h-[700px] items-center overflow-hidden bg-[#090607] py-40 sm:min-h-[780px] sm:py-48 lg:min-h-[820px]"
+      className="relative isolate flex min-h-[700px] items-center overflow-hidden bg-[#090607] py-28 sm:min-h-[780px] sm:py-48 lg:min-h-[820px]"
     >
       <WaveDivider variant="theme-to-schedules" />
 
@@ -55,7 +55,7 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
         }}
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div data-reveal className="eyebrow-line eyebrow-line-left">Available Pictorial Schedules</div>
 
@@ -63,7 +63,7 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
             Consectetur Adipiscing
           </h2>
 
-          <p data-reveal className="mt-4 max-w-md text-sm leading-relaxed text-[#cfc4bb] sm:text-[15px]">
+          <p data-reveal className="mt-4 max-w-md text-[15px] leading-relaxed text-[#cfc4bb]">
             Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim.
           </p>
 
@@ -98,14 +98,14 @@ export const SchedulesSection: FC<SchedulesSectionProps> = ({
                 {item.dates}
               </p>
 
-              <p className="mt-1 text-[11px] text-[#d9ac68]/80">
+              <p className="mt-1 mb-6 text-xs text-[#d9ac68]/80">
                 {item.slotsRemaining} lorem ipsum
               </p>
 
               <button
                 type="button"
                 onClick={() => onSelectSchedule(item.id)}
-                className="btn-outline-gold mt-6 w-full cursor-pointer rounded-md px-4 py-2.5 text-xs font-medium text-[#f5ede5]"
+                className="btn-outline-gold mt-auto w-full cursor-pointer rounded-md px-4 py-2.5 text-xs font-medium text-[#f5ede5]"
               >
                 Reserve Slot
               </button>

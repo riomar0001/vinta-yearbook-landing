@@ -30,11 +30,11 @@ export const BrandLogo: FC<BrandLogoProps> = ({
         >
           Vinta Yearbook
         </span>
-        <span className="mt-1 text-[11px] font-medium tracking-[0.04em] whitespace-nowrap text-[#c4b4a8]">
+        <span className="mt-1 text-xs font-medium tracking-[0.04em] whitespace-nowrap text-[#c4b4a8]">
           University of Mindanao
         </span>
         {showEstablished ? (
-          <span className="mt-1.5 text-[11px] tracking-[0.04em] text-[#d9ac68]">
+          <span className="mt-1.5 text-xs tracking-[0.04em] text-[#d9ac68]">
             Established 2007
           </span>
         ) : null}
