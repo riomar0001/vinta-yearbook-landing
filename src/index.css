@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-obsidian: #090607;
+  --color-obsidian-card: #151012;
+  --color-crimson-deep: #3d0611;
+  --color-crimson: #7f1426;
+  --color-crimson-bright: #a61e34;
+  --color-gold: #d9ac68;
+  --color-gold-light: #f0cfa0;
+  --color-gold-dim: #9c7946;
+}
+
+@layer base {
+  html {
+    background-color: #090607;
+    color: #f5efe9;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #9d1e33 0%, #731122 100%);
+  border: 1px solid rgba(240, 207, 160, 0.22);
+  box-shadow: 0 8px 24px -6px rgba(138, 22, 41, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-crimson:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -6px rgba(166, 30, 52, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-crimson:active {
+  transform: translateY(0);
+}
+
+.btn-outline-gold {
+  background: rgba(15, 10, 12, 0.65);
+  border: 1px solid rgba(217, 172, 104, 0.34);
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(127, 20, 38, 0.25);
+  border-color: rgba(240, 207, 160, 0.65);
+  transform: translateY(-1px);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(24, 18, 20, 0.92) 0%, rgba(16, 11, 13, 0.96) 100%);
+  border: 1px solid rgba(217, 172, 104, 0.16);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+}
+
+.surface-card-crimson {
+  background: linear-gradient(180deg, rgba(92, 14, 29, 0.82) 0%, rgba(44, 7, 15, 0.94) 100%);
+  border: 1px solid rgba(217, 172, 104, 0.32);
+  box-shadow: 0 16px 36px -14px rgba(127, 20, 38, 0.55);
+}
+
+.polaroid-frame {
+  background: #f6f2ec;
+  padding: 6px 6px 20px 6px;
+  box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), z-index 0ms;
+}
+
+.polaroid-frame:hover {
+  z-index: 30;
+  transform: scale(1.06) rotate(0deg) !important;
+}
+
+.eyebrow-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d9ac68;
+}
+
+.eyebrow-line::before,
+.eyebrow-line::after {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 172, 104, 0.75));
+}
+
+.eyebrow-line::after {
+  background: linear-gradient(90deg, rgba(217, 172, 104, 0.75), transparent);
+}
+
+.eyebrow-line-left::after {
+  display: none;
+}
+
+.eyebrow-line-left::before {
+  background: rgba(217, 172, 104, 0.75);
+  width: 1.5rem;
+}
+
+.org-line {
+  background-color: rgba(217, 172, 104, 0.34);
+}
